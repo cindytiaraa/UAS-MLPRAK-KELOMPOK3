@@ -1,0 +1,64 @@
+# ============================================================
+# .gitignore — UAS-MLPRAK-Kelompok3
+# Tujuan: repo bersih, tidak ada file sampah / output sementara.
+# File yang SENGAJA di-commit:
+#   - data/raw/PRSA_data_2010.1.1-2014.12.31.csv  (dataset resmi soal, ~2 MB)
+#   - data/processed/pm25_clean.csv               (output FINAL Alisya, dikecualikan di bawah)
+# File besar lain (zip arsip 12 stasiun, model .pkl, dll) TIDAK di-commit.
+# ============================================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+build/
+dist/
+*.egg-info/
+
+# --- Virtual environment (JANGAN commit venv masing-masing!) ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# --- IDE & OS ---
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- Secrets / lokal ---
+.env
+*.local.*
+
+# --- Data mentah: hanya CSV resmi soal yang diizinkan ---
+data/raw/*
+!data/raw/PRSA_data_2010.1.1-2014.12.31.csv
+*.zip
+
+# --- Data hasil olahan: abaikan semua, KECUALI hasil final Alisya ---
+data/processed/*
+!data/processed/.gitkeep
+!data/processed/pm25_clean.csv
+
+# --- Output sementara / artefak model ---
+outputs/figures/*
+!outputs/figures/.gitkeep
+outputs/models/*
+!outputs/models/.gitkeep
+*.pkl
+*.joblib
+*.h5
+*.log
+
+# --- Cache tools ---
+.cache/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
